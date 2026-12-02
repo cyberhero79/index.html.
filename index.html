@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SentinelX – Assessment Integrity Monitoring Platform. A static prototype dashboard for reviewing exam-session integrity signals.">
+  <title>SentinelX – Assessment Integrity Monitoring Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span class="brand-text">Sentinel<b>X</b></span>
+      </div>
+
+      <nav class="nav" aria-label="Sections">
+        <a href="#overview" class="nav-link" data-section="overview"><span class="ico">▦</span> Assessment Overview</a>
+        <a href="#live" class="nav-link" data-section="live"><span class="ico">◉</span> Live Sessions <span class="badge-live">6</span></a>
+        <a href="#details" class="nav-link" data-section="details"><span class="ico">☰</span> Session Details</a>
+        <a href="#analytics" class="nav-link" data-section="analytics"><span class="ico">▤</span> Analytics</a>
+        <a href="#exam" class="nav-link" data-section="exam"><span class="ico">✎</span> Exam Interface</a>
+        <a href="#reports" class="nav-link" data-section="reports"><span class="ico">⎙</span> Reports</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="role-card">
+          <span class="avatar" aria-hidden="true">AD</span>
+          <div>
+            <strong>Admin Console</strong>
+            <small>Prototype · Sample data</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <div class="content">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">Assessment Overview</h1>
+          <p id="pageSub">Integrity signals across all active assessments</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-chip"><i class="dot pulse"></i> Monitoring online</span>
+          <span class="chip-muted" id="clock">10:42 AM</span>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+
+        <!-- ================= 1. OVERVIEW ================= -->
+        <section class="view" id="overview" aria-labelledby="h-overview">
+          <h2 class="sr-only" id="h-overview">Assessment Overview</h2>
+
+          <div class="stat-grid">
+            <article class="card stat">
+              <span class="stat-label">Active Sessions</span>
+              <strong class="stat-value">128</strong>
+              <span class="stat-trend up">▲ 12% vs last exam</span>
+            </article>
+            <article class="card stat">
+              <span class="stat-label">Average Trust Score</span>
+              <strong class="stat-value">87<small>/100</small></strong>
+              <span class="stat-trend up">▲ 3 pts</span>
+            </article>
+            <article class="card stat">
+              <span class="stat-label">Flagged Sessions</span>
+              <strong class="stat-value warn">9</strong>
+              <span class="stat-trend down">▼ 2 since 10:00</span>
+            </article>
+            <article class="card stat">
+              <span class="stat-label">Total Assessments</span>
+              <strong class="stat-value">14</strong>
+              <span class="stat-trend">3 scheduled today</span>
+            </article>
+          </div>
+
+          <div class="grid-2-1">
+            <article class="card">
+              <header class="card-head">
+                <h3>Integrity Events by Type</h3>
+                <span class="chip-muted">Last 60 min</span>
+              </header>
+              <ul class="hbars" aria-label="Events by type">
+                <li><span>Tab switches</span><div class="track"><i style="--w:78%"></i></div><b>312</b></li>
+                <li><span>Focus loss</span><div class="track"><i class="c2" style="--w:56%"></i></div><b>224</b></li>
+                <li><span>Idle periods</span><div class="track"><i class="c3" style="--w:34%"></i></div><b>136</b></li>
+                <li><span>Fullscreen exits</span><div class="track"><i class="c4" style="--w:21%"></i></div><b>84</b></li>
+              </ul>
+            </article>
+
+            <article class="card center">
+              <header class="card-head">
+                <h3>Overall Trust</h3>
+              </header>
+              <div class="ring" style="--p:87" role="img" aria-label="Overall trust score 87 out of 100">
+                <div class="ring-inner"><strong>87</strong><small>Trusted</small></div>
+              </div>
+              <ul class="legend">
+                <li><i class="sw ok"></i> 84% High</li>
+                <li><i class="sw mid"></i> 11% Medium</li>
+                <li><i class="sw bad"></i> 5% Low</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="grid-2-1">
+            <article class="card">
+              <header class="card-head"><h3>Assessments</h3><span class="chip-muted">Today</span></header>
+              <div class="table-wrap">
+                <table>
+                  <caption class="sr-only">Assessment list</caption>
+                  <thead><tr><th scope="col">Assessment</th><th scope="col">Course</th><th scope="col">Students</th><th scope="col">Avg Trust</th><th scope="col">Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>Data Structures – Mid Term</td><td>CS201</td><td>128</td><td>87</td><td><span class="pill live">Live</span></td></tr>
+                    <tr><td>DBMS Quiz 3</td><td>CS305</td><td>96</td><td>91</td><td><span class="pill live">Live</span></td></tr>
+                    <tr><td>Operating Systems – Unit Test</td><td>CS302</td><td>110</td><td>84</td><td><span class="pill sched">Scheduled</span></td></tr>
+                    <tr><td>Computer Networks Quiz 2</td><td>CS307</td><td>102</td><td>89</td><td><span class="pill done">Completed</span></td></tr>
+                    <tr><td>Web Technologies Practical</td><td>CS311</td><td>74</td><td>93</td><td><span class="pill done">Completed</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="card-head"><h3>Recent Alerts</h3></header>
+              <ul class="feed">
+                <li><i class="sev high"></i><div><strong>Repeated tab switches</strong><small>Karan Mehta · 10:39</small></div></li>
+                <li><i class="sev med"></i><div><strong>Fullscreen exited</strong><small>Sneha Yadav · 10:36</small></div></li>
+                <li><i class="sev med"></i><div><strong>Idle for 4 min</strong><small>Vikram Rao · 10:31</small></div></li>
+                <li><i class="sev low"></i><div><strong>Focus lost briefly</strong><small>Priya Verma · 10:27</small></div></li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= 2. LIVE SESSIONS ================= -->
+        <section class="view" id="live" aria-labelledby="h-live">
+          <h2 class="sr-only" id="h-live">Live Sessions</h2>
+
+          <div class="toolbar">
+            <div class="filter-group" role="group" aria-label="Filter sessions">
+              <button class="filter active" type="button">All (6)</button>
+              <button class="filter" type="button">Safe (3)</button>
+              <button class="filter" type="button">Watch (2)</button>
+              <button class="filter" type="button">Flagged (1)</button>
+            </div>
+            <span class="chip-muted">Data Structures – Mid Term · 48:12 remaining</span>
+          </div>
+
+          <div class="session-grid">
+            <article class="card session">
+              <header><span class="avatar a1" aria-hidden="true">AS</span><div><strong>Aarav Sharma</strong><small>2415000101 · Q 14/30</small></div><span class="pill ok">Safe</span></header>
+              <div class="meter" role="img" aria-label="Trust score 96"><i style="--w:96%"></i></div>
+              <footer><span>Trust <b>96</b></span><span>Events <b>1</b></span></footer>
+            </article>
+
+            <article class="card session">
+              <header><span class="avatar a2" aria-hidden="true">PV</span><div><strong>Priya Verma</strong><small>2415000102 · Q 16/30</small></div><span class="pill ok">Safe</span></header>
+              <div class="meter" role="img" aria-label="Trust score 92"><i style="--w:92%"></i></div>
+              <footer><span>Trust <b>92</b></span><span>Events <b>2</b></span></footer>
+            </article>
+
+            <article class="card session">
+              <header><span class="avatar a3" aria-hidden="true">RG</span><div><strong>Rohan Gupta</strong><small>2415000103 · Q 12/30</small></div><span class="pill ok">Safe</span></header>
+              <div class="meter" role="img" aria-label="Trust score 89"><i style="--w:89%"></i></div>
+              <footer><span>Trust <b>89</b></span><span>Events <b>3</b></span></footer>
+            </article>
+
+            <article class="card session">
+              <header><span class="avatar a4" aria-hidden="true">SY</span><div><strong>Sneha Yadav</strong><small>2415000104 · Q 9/30</small></div><span class="pill mid">Watch</span></header>
+              <div class="meter mid" role="img" aria-label="Trust score 71"><i style="--w:71%"></i></div>
+              <footer><span>Trust <b>71</b></span><span>Events <b>7</b></span></footer>
+            </article>
+
+            <article class="card session">
+              <header><span class="avatar a5" aria-hidden="true">VR</span><div><strong>Vikram Rao</strong><small>2415000105 · Q 11/30</small></div><span class="pill mid">Watch</span></header>
+              <div class="meter mid" role="img" aria-label="Trust score 66"><i style="--w:66%"></i></div>
+              <footer><span>Trust <b>66</b></span><span>Events <b>8</b></span></footer>
+            </article>
+
+            <article class="card session flagged">
+              <header><span class="avatar a6" aria-hidden="true">KM</span><div><strong>Karan Mehta</strong><small>2415000106 · Q 7/30</small></div><span class="pill bad">Flagged</span></header>
+              <div class="meter bad" role="img" aria-label="Trust score 42"><i style="--w:42%"></i></div>
+              <footer><span>Trust <b>42</b></span><span>Events <b>15</b></span></footer>
+              <a class="link" href="#details">Review session →</a>
+            </article>
+          </div>
+
+          <article class="card">
+            <header class="card-head"><h3>Session Feed</h3><span class="chip-muted">Simulated</span></header>
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">Live session event feed</caption>
+                <thead><tr><th scope="col">Time</th><th scope="col">Student</th><th scope="col">Event</th><th scope="col">Severity</th><th scope="col">Trust Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>10:39:12</td><td>Karan Mehta</td><td>Tab switch</td><td><span class="pill bad">High</span></td><td class="neg">−6</td></tr>
+                  <tr><td>10:38:47</td><td>Karan Mehta</td><td>Focus lost (22 s)</td><td><span class="pill bad">High</span></td><td class="neg">−5</td></tr>
+                  <tr><td>10:36:05</td><td>Sneha Yadav</td><td>Fullscreen exit</td><td><span class="pill mid">Medium</span></td><td class="neg">−4</td></tr>
+                  <tr><td>10:31:40</td><td>Vikram Rao</td><td>Idle period (4 min)</td><td><span class="pill mid">Medium</span></td><td class="neg">−3</td></tr>
+                  <tr><td>10:27:18</td><td>Priya Verma</td><td>Focus lost (3 s)</td><td><span class="pill ok">Low</span></td><td class="neg">−1</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================= 3. SESSION DETAILS ================= -->
+        <section class="view" id="details" aria-labelledby="h-details">
+          <h2 class="sr-only" id="h-details">Session Details</h2>
+
+          <div class="grid-1-2">
+            <article class="card profile">
+              <div class="profile-top">
+                <span class="avatar xl a6" aria-hidden="true">KM</span>
+                <h3>Karan Mehta</h3>
+                <span class="pill bad">Flagged</span>
+              </div>
+              <dl class="kv">
+                <div><dt>Roll No.</dt><dd>2415000106</dd></div>
+                <div><dt>Programme</dt><dd>B.Tech CSE · Sem V</dd></div>
+                <div><dt>Section</dt><dd>3SD</dd></div>
+                <div><dt>Assessment</dt><dd>Data Structures – Mid Term</dd></div>
+                <div><dt>Started</dt><dd>10:00 AM</dd></div>
+                <div><dt>Browser</dt><dd>Chrome 131 · Windows</dd></div>
+                <div><dt>Session ID</dt><dd>SX-2026-0412</dd></div>
+              </dl>
+              <div class="ring sm" style="--p:42" role="img" aria-label="Trust score 42 out of 100">
+                <div class="ring-inner"><strong>42</strong><small>Low trust</small></div>
+              </div>
+            </article>
+
+            <div class="stack">
+              <div class="mini-grid">
+                <article class="card mini"><span>Tab switches</span><strong>6</strong></article>
+                <article class="card mini"><span>Fullscreen exits</span><strong>3</strong></article>
+                <article class="card mini"><span>Idle periods</span><strong>2</strong></article>
+                <article class="card mini"><span>Focus losses</span><strong>4</strong></article>
+              </div>
+
+              <article class="card">
+                <header class="card-head"><h3>Session Timeline</h3><span class="chip-muted">10:00 – 10:42</span></header>
+                <ol class="timeline">
+                  <li><time>10:00</time><span class="node ok"></span><div><strong>Session started</strong><small>Fullscreen enabled · identity confirmed</small></div></li>
+                  <li><time>10:09</time><span class="node low"></span><div><strong>Focus lost · 3 s</strong><small>Window blurred</small></div></li>
+                  <li><time>10:16</time><span class="node mid"></span><div><strong>Idle · 3 min</strong><small>No input detected</small></div></li>
+                  <li><time>10:24</time><span class="node high"></span><div><strong>Tab switch ×3</strong><small>Away for 41 s total</small></div></li>
+                  <li><time>10:31</time><span class="node mid"></span><div><strong>Fullscreen exit</strong><small>Returned after 12 s</small></div></li>
+                  <li><time>10:39</time><span class="node high"></span><div><strong>Tab switch ×3</strong><small>Trust score dropped below 50</small></div></li>
+                </ol>
+              </article>
+
+              <article class="card">
+                <header class="card-head"><h3>Trust Score Over Time</h3></header>
+                <svg class="spark" viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label="Trust score falling from 100 to 42 during the session">
+                  <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="var(--bad)" stop-opacity=".35"/>
+                      <stop offset="1" stop-color="var(--bad)" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 5 L50 12 L100 26 L150 30 L200 52 L250 60 L300 76 L300 90 L0 90 Z" fill="url(#g)"/>
+                  <path d="M0 5 L50 12 L100 26 L150 30 L200 52 L250 60 L300 76" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 4. ANALYTICS ================= -->
+        <section class="view" id="analytics" aria-labelledby="h-analytics">
+          <h2 class="sr-only" id="h-analytics">Analytics</h2>
+
+          <div class="grid-2-1">
+            <article class="card">
+              <header class="card-head"><h3>Average Trust Score by Assessment</h3><span class="chip-muted">Last 7</span></header>
+              <div class="vbars" role="img" aria-label="Bar chart of average trust score for seven assessments">
+                <div><i style="--h:82%"></i><span>Quiz 1</span></div>
+                <div><i style="--h:88%"></i><span>Quiz 2</span></div>
+                <div><i style="--h:79%"></i><span>Mid 1</span></div>
+                <div><i style="--h:91%"></i><span>Quiz 3</span></div>
+                <div><i style="--h:85%"></i><span>Unit 1</span></div>
+                <div><i style="--h:89%"></i><span>Quiz 4</span></div>
+                <div><i style="--h:87%"></i><span>Mid 2</span></div>
+              </div>
+            </article>
+
+            <article class="card center">
+              <header class="card-head"><h3>Event Share</h3></header>
+              <div class="donut" role="img" aria-label="Donut chart: tab switches 41 percent, focus loss 29 percent, idle 18 percent, fullscreen exits 12 percent">
+                <div class="donut-inner"><strong>756</strong><small>events</small></div>
+              </div>
+              <ul class="legend col">
+                <li><i class="sw s1"></i> Tab switches · 41%</li>
+                <li><i class="sw s2"></i> Focus loss · 29%</li>
+                <li><i class="sw s3"></i> Idle · 18%</li>
+                <li><i class="sw s4"></i> Fullscreen exits · 12%</li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="card">
+            <header class="card-head"><h3>Suspicious Activity by Time of Exam</h3><span class="chip-muted">Heatmap</span></header>
+            <div class="heat" role="img" aria-label="Heatmap showing event density rising towards the middle and end of the exam">
+              <div class="heat-row"><b>Tab</b><i class="h1"></i><i class="h1"></i><i class="h2"></i><i class="h2"></i><i class="h3"></i><i class="h3"></i><i class="h4"></i><i class="h3"></i><i class="h2"></i><i class="h4"></i><i class="h4"></i><i class="h3"></i></div>
+              <div class="heat-row"><b>Focus</b><i class="h1"></i><i class="h2"></i><i class="h2"></i><i class="h3"></i><i class="h2"></i><i class="h3"></i><i class="h3"></i><i class="h2"></i><i class="h3"></i><i class="h3"></i><i class="h4"></i><i class="h2"></i></div>
+              <div class="heat-row"><b>Idle</b><i class="h0"></i><i class="h1"></i><i class="h1"></i><i class="h2"></i><i class="h1"></i><i class="h2"></i><i class="h2"></i><i class="h3"></i><i class="h2"></i><i class="h2"></i><i class="h1"></i><i class="h1"></i></div>
+              <div class="heat-row"><b>Full</b><i class="h0"></i><i class="h0"></i><i class="h1"></i><i class="h1"></i><i class="h2"></i><i class="h1"></i><i class="h1"></i><i class="h2"></i><i class="h1"></i><i class="h2"></i><i class="h2"></i><i class="h1"></i></div>
+              <div class="heat-axis"><span>Start</span><span>30 min</span><span>60 min</span><span>End</span></div>
+            </div>
+          </article>
+
+          <div class="stat-grid">
+            <article class="card stat"><span class="stat-label">Avg events / student</span><strong class="stat-value">5.9</strong></article>
+            <article class="card stat"><span class="stat-label">Peak risk window</span><strong class="stat-value">35–50 min</strong></article>
+            <article class="card stat"><span class="stat-label">Sessions &gt; 80 trust</span><strong class="stat-value">84%</strong></article>
+            <article class="card stat"><span class="stat-label">Sessions &lt; 50 trust</span><strong class="stat-value warn">5%</strong></article>
+          </div>
+        </section>
+
+        <!-- ================= 5. EXAM INTERFACE ================= -->
+        <section class="view" id="exam" aria-labelledby="h-exam">
+          <h2 class="sr-only" id="h-exam">Exam Interface (Learner view)</h2>
+
+          <div class="exam-bar card">
+            <div>
+              <strong>Data Structures – Mid Term</strong>
+              <small>CS201 · 30 questions · 60 minutes</small>
+            </div>
+            <div class="exam-meta">
+              <span class="integrity-tag"><i class="dot pulse"></i> Integrity monitoring active</span>
+              <span class="timer" id="timer" aria-live="off">47:58</span>
+            </div>
+          </div>
+
+          <div class="exam-layout">
+            <article class="card question">
+              <span class="q-count">Question 14 of 30</span>
+              <h3>Which data structure is most appropriate for implementing a Last-In, First-Out (LIFO) policy?</h3>
+
+              <fieldset class="options">
+                <legend class="sr-only">Choose one answer</legend>
+                <label class="opt"><input type="radio" name="q14"><span class="opt-key">A</span><span>Queue</span></label>
+                <label class="opt"><input type="radio" name="q14"><span class="opt-key">B</span><span>Stack</span></label>
+                <label class="opt"><input type="radio" name="q14"><span class="opt-key">C</span><span>Linked list (singly, head only)</span></label>
+                <label class="opt"><input type="radio" name="q14"><span class="opt-key">D</span><span>Binary search tree</span></label>
+              </fieldset>
+
+              <div class="q-actions">
+                <button class="btn ghost" type="button">← Previous</button>
+                <button class="btn ghost" type="button" id="flagBtn" aria-pressed="false">⚑ Mark for review</button>
+                <button class="btn primary" type="button">Save &amp; Next →</button>
+              </div>
+            </article>
+
+            <aside class="exam-side">
+              <section class="card">
+                <h3>Question Palette</h3>
+                <div class="palette" id="palette" role="group" aria-label="Question navigation"></div>
+                <ul class="legend">
+                  <li><i class="sw ok"></i> Answered</li>
+                  <li><i class="sw cur"></i> Current</li>
+                  <li><i class="sw rev"></i> Review</li>
+                  <li><i class="sw none"></i> Unseen</li>
+                </ul>
+              </section>
+
+              <section class="card integrity-panel">
+                <h3>Your Session</h3>
+                <ul class="checks">
+                  <li class="ok">Fullscreen active</li>
+                  <li class="ok">Window in focus</li>
+                  <li class="ok">Activity detected</li>
+                </ul>
+                <p class="note">Leaving fullscreen or switching tabs is recorded and shown to your invigilator.</p>
+                <button class="btn danger block" type="button">Submit Exam</button>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================= 6. REPORTS ================= -->
+        <section class="view" id="reports" aria-labelledby="h-reports">
+          <h2 class="sr-only" id="h-reports">Reports</h2>
+
+          <div class="stat-grid">
+            <article class="card stat"><span class="stat-label">Reports generated</span><strong class="stat-value">32</strong></article>
+            <article class="card stat"><span class="stat-label">Pending review</span><strong class="stat-value warn">4</strong></article>
+            <article class="card stat"><span class="stat-label">Cleared sessions</span><strong class="stat-value">412</strong></article>
+            <article class="card stat"><span class="stat-label">Escalated</span><strong class="stat-value">7</strong></article>
+          </div>
+
+          <article class="card">
+            <header class="card-head"><h3>Integrity Reports</h3><button class="btn ghost sm" type="button">Export all</button></header>
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">Integrity reports</caption>
+                <thead><tr><th scope="col">Report</th><th scope="col">Assessment</th><th scope="col">Date</th><th scope="col">Sessions</th><th scope="col">Flagged</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+                <tbody>
+                  <tr><td>SX-R-032</td><td>Computer Networks Quiz 2</td><td>01 Dec 2026</td><td>102</td><td>4</td><td><span class="pill mid">Pending</span></td><td><button class="btn ghost sm" type="button">View</button></td></tr>
+                  <tr><td>SX-R-031</td><td>Web Technologies Practical</td><td>30 Nov 2026</td><td>74</td><td>1</td><td><span class="pill ok">Cleared</span></td><td><button class="btn ghost sm" type="button">View</button></td></tr>
+                  <tr><td>SX-R-030</td><td>DBMS Quiz 2</td><td>27 Nov 2026</td><td>96</td><td>6</td><td><span class="pill bad">Escalated</span></td><td><button class="btn ghost sm" type="button">View</button></td></tr>
+                  <tr><td>SX-R-029</td><td>Operating Systems Quiz 1</td><td>25 Nov 2026</td><td>110</td><td>3</td><td><span class="pill ok">Cleared</span></td><td><button class="btn ghost sm" type="button">View</button></td></tr>
+                  <tr><td>SX-R-028</td><td>Data Structures Quiz 4</td><td>22 Nov 2026</td><td>128</td><td>5</td><td><span class="pill ok">Cleared</span></td><td><button class="btn ghost sm" type="button">View</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card summary-card">
+            <header class="card-head"><h3>Report Summary · SX-R-030</h3></header>
+            <p>Of 96 sessions, 6 were escalated for repeated tab switching and fullscreen exits exceeding the configured thresholds. Average trust score was 84. All other sessions remained within normal behavioural ranges.</p>
+            <ul class="tags"><li>Tab switches</li><li>Fullscreen exits</li><li>Threshold exceeded</li><li>Manual review</li></ul>
+          </article>
+        </section>
+
+        <footer class="site-foot">
+          SentinelX · Mini Project – 1 · GLA University · Static prototype with simulated sample data
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
